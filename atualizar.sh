@@ -16,7 +16,8 @@ echo ">> Reconstruindo e subindo os containers..."
 $D compose up -d --build
 
 echo ">> Aplicando o fluxo do Node-RED..."
-$D cp flows.json nodered:/data/flows.json
+#$D cp flows.json nodered:/data/flows.json
+$D cp nodered/flows.json nodered:/data/flows.json
 $D restart nodered
 
 echo ">> C.O.R.E. atualizado."
