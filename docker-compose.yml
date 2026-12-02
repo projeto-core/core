@@ -1,6 +1,6 @@
 services:
   nodered:
-    build: .
+    build: ./nodered
     container_name: nodered
     restart: unless-stopped
     ports:
