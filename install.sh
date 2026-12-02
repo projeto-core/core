@@ -32,6 +32,11 @@ fi
 # 4. Sobe o Node-RED
 $DC up -d --build
 
+# 5. Comando global de atualização
+chmod +x atualizar.sh
+sudo ln -sf "$(pwd)/atualizar.sh" /usr/local/bin/atualizar-core
+echo "Comando instalado: atualizar-core"
+
 IP=$(hostname -I | awk '{print $1}')
 echo
 echo "Pronto! Abra no navegador: http://$IP:1880"
