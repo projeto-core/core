@@ -3,7 +3,7 @@
     "files.autoSave": "afterDelay",
     "files.autoSaveDelay": 1000,
     "git.autofetch": true,
-    "gitdoc.enabled": true,
+    "gitdoc.enabled": false,
     "gitdoc.autoCommitDelay": 30000,
     "gitdoc.autopush": "onCommit",
     "gitdoc.autopull": "onPush",
