@@ -1,14 +1,18 @@
 services:
   nodered:
-    build: ./nodered
-    container_name: core-nodered
+    build: .
+    container_name: nodered
     restart: unless-stopped
     ports:
       - "1880:1880"
-    environment:
-      - TZ=${TZ:-America/Sao_Paulo}
+    group_add:
+      - dialout
+    device_cgroup_rules:
+      - 'c 188:* rmw'
+      - 'c 166:* rmw'
     volumes:
-      - nodered_data:/data
+      - nodered-data:/data
+      - /dev:/dev
 
 volumes:
-  nodered_data:
+  nodered-data:
