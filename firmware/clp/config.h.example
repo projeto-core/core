@@ -1,0 +1,25 @@
+// Copie para config.h e escolha UM modo.
+#pragma once
+#include <IPAddress.h>
+
+#define MODO_HOTSPOT
+//#define MODO_ROTEADOR
+
+#ifdef MODO_HOTSPOT
+  #define WIFI_SSID  "CORE-NET"
+  #define WIFI_SENHA "mesma-senha-do-hotspot"
+  static const IPAddress IP_CLP(10, 42, 0, 2);
+  static const IPAddress GATEWAY(10, 42, 0, 1);
+#else
+  #define WIFI_SSID  "NOME-DO-ROTEADOR"
+  #define WIFI_SENHA "SENHA-DO-ROTEADOR"
+  static const IPAddress IP_CLP(192, 168, 0, 50);   // livre e fora da faixa DHCP do roteador
+  static const IPAddress GATEWAY(192, 168, 0, 1);   // IP do roteador
+#endif
+
+static const IPAddress MASCARA(255, 255, 255, 0);
+
+// No setup():
+//   WiFi.mode(WIFI_STA);
+//   WiFi.config(IP_CLP, GATEWAY, MASCARA);
+//   WiFi.begin(WIFI_SSID, WIFI_SENHA);

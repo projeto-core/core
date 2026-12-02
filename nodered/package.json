@@ -1,0 +1,9 @@
+{
+  "name": "core-nodered",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "@flowfuse/node-red-dashboard": "*",
+    "node-red-contrib-modbus": "*"
+  }
+}
