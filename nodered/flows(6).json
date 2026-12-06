@@ -1,0 +1,996 @@
+[
+    {
+        "id": "a71d682542992e4e",
+        "type": "tab",
+        "label": "C.O.R.E.",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "7d43f5a660768083",
+        "type": "serial-port",
+        "name": "CLP (USB)",
+        "serialport": "/dev/ttyUSB0",
+        "serialbaud": "115200",
+        "databits": 8,
+        "parity": "none",
+        "stopbits": 1,
+        "waitfor": "",
+        "dtr": "none",
+        "rts": "none",
+        "cts": "none",
+        "dsr": "none",
+        "newline": "\\n",
+        "bin": "false",
+        "out": "char",
+        "addchar": "",
+        "responsetimeout": 10000
+    },
+    {
+        "id": "5d9bfbb083451df7",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-node-serialport": "2.0.3",
+            "@flowfuse/node-red-dashboard": "1.37.0"
+        }
+    },
+    {
+        "id": "c0reserialport01",
+        "type": "serial-port",
+        "name": "CLP ESP32",
+        "serialport": "/dev/ttyUSB0",
+        "serialbaud": "115200",
+        "databits": "8",
+        "parity": "none",
+        "stopbits": "1",
+        "waitfor": "",
+        "dtr": "none",
+        "rts": "none",
+        "cts": "none",
+        "dsr": "none",
+        "newline": "\\n",
+        "bin": "false",
+        "out": "char",
+        "addchar": "\\n",
+        "responsetimeout": "10000"
+    },
+    {
+        "id": "caf4c279849d9cd2",
+        "type": "ui-base",
+        "name": "C.O.R.E.",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": false
+    },
+    {
+        "id": "b50eaea16fbb34ed",
+        "type": "ui-theme",
+        "name": "Tema C.O.R.E.",
+        "colors": {
+            "surface": "#18191b",
+            "primary": "#0d74ce",
+            "bgPage": "#111113",
+            "groupBg": "#212225",
+            "groupOutline": "#1a5fb4"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "c0re00000000page",
+        "type": "ui-page",
+        "name": "C.O.R.E. - Supervisão",
+        "ui": "caf4c279849d9cd2",
+        "path": "/core",
+        "icon": "snowflake",
+        "layout": "grid",
+        "theme": "b50eaea16fbb34ed",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "tabs": [],
+        "order": 1,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "c0re0000000000g0",
+        "type": "ui-group",
+        "name": "Compartimento de cima",
+        "page": "c0re00000000page",
+        "width": "12",
+        "height": "1",
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "c0re0000000000g1",
+        "type": "ui-group",
+        "name": "Compartimento de baixo",
+        "page": "c0re00000000page",
+        "width": "12",
+        "height": "1",
+        "order": 2,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "1bfdf9070c841c7d",
+        "type": "ui-theme",
+        "name": "Default Theme",
+        "colors": {
+            "surface": "#fcfcfd",
+            "primary": "#0d74ce",
+            "bgPage": "#f9f9fb",
+            "groupBg": "#ffffff",
+            "groupOutline": "#d9d9e0"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "0be95e9bcd8afb21",
+        "type": "ui-page",
+        "name": "Page 1",
+        "ui": "caf4c279849d9cd2",
+        "path": "/page1",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "1bfdf9070c841c7d",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": 0,
+                "cols": 3
+            },
+            {
+                "name": "Tablet",
+                "px": 576,
+                "cols": 6
+            },
+            {
+                "name": "Small Desktop",
+                "px": 768,
+                "cols": 9
+            },
+            {
+                "name": "Desktop",
+                "px": 1024,
+                "cols": 12
+            }
+        ],
+        "tabs": [],
+        "order": 4,
+        "className": "",
+        "visible": false,
+        "disabled": "false"
+    },
+    {
+        "id": "a14f6dd87ed106df",
+        "type": "ui-page",
+        "name": "leite compensado",
+        "ui": "caf4c279849d9cd2",
+        "path": "/sabirila",
+        "icon": "alien",
+        "layout": "grid",
+        "theme": "1bfdf9070c841c7d",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "tabs": [],
+        "order": 2,
+        "className": "",
+        "visible": false,
+        "disabled": "false"
+    },
+    {
+        "id": "9fd0d4797b136aa5",
+        "type": "ui-page",
+        "name": "C.O.R.E. - Debug",
+        "ui": "caf4c279849d9cd2",
+        "path": "/debug",
+        "icon": "console",
+        "layout": "grid",
+        "theme": "b50eaea16fbb34ed",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "tabs": [],
+        "order": 3,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "b82d1d6145b4411b",
+        "type": "ui-group",
+        "name": "Linhas recebidas da serial USB",
+        "page": "9fd0d4797b136aa5",
+        "width": "12",
+        "height": "1",
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "3db4498823ff1e39",
+        "type": "serial in",
+        "z": "a71d682542992e4e",
+        "name": "Leitura do CLP",
+        "serial": "7d43f5a660768083",
+        "x": 120,
+        "y": 380,
+        "wires": [
+            [
+                "78e6f5ec52ddfd2f",
+                "09768df872e23454",
+                "aa398a547dd31798"
+            ]
+        ]
+    },
+    {
+        "id": "78e6f5ec52ddfd2f",
+        "type": "function",
+        "z": "a71d682542992e4e",
+        "name": "Separa TPat0 / SP0 / TPat1 / SP1",
+        "func": "// Procura TPat0, SP0, TPat1 e SP1 na linha (aceita \"=\" ou \":\" e virgula decimal).\n// Funciona com tudo em uma linha (separado por ;) ou com um valor por linha.\nconst txt = String(msg.payload);\nconst re = /(TPat0|SP0|TPat1|SP1)\\s*[=:]\\s*(-?\\d+(?:[.,]\\d+)?)/gi;\nconst idx = { tpat0: 0, sp0: 1, tpat1: 2, sp1: 3 };\nconst nomes = [\"Temperatura\", \"Setpoint\", \"Temperatura\", \"Setpoint\"];\nconst out = [null, null, null, null];\nlet m;\nwhile ((m = re.exec(txt)) !== null) {\n    const i = idx[m[1].toLowerCase()];\n    const v = parseFloat(m[2].replace(',', '.'));\n    if (isNaN(v)) continue;\n    // descarta leituras invalidas do DS18B20 (-127 e fora de -55..125)\n    if (v < -55 || v > 125) continue;\n    out[i] = { payload: v, topic: nomes[i] };\n}\nreturn out;",
+        "outputs": 4,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 400,
+        "y": 380,
+        "wires": [
+            [
+                "30851a5db6572a2a",
+                "9069b3c61dcfd037",
+                "6d25f517ed0fb8a3",
+                "a9287d33bcaa8a73"
+            ],
+            [
+                "9069b3c61dcfd037",
+                "ce81df1b27ac49b9",
+                "6d25f517ed0fb8a3"
+            ],
+            [
+                "7d138643492ed9ac",
+                "e3a17f5f4a50891e",
+                "e1d0414742121925",
+                "5263b43b0cae7849"
+            ],
+            [
+                "e3a17f5f4a50891e",
+                "1e06894323f36712",
+                "e1d0414742121925"
+            ]
+        ]
+    },
+    {
+        "id": "09768df872e23454",
+        "type": "debug",
+        "z": "a71d682542992e4e",
+        "name": "Serial bruta",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 330,
+        "y": 440,
+        "wires": []
+    },
+    {
+        "id": "30851a5db6572a2a",
+        "type": "ui-gauge",
+        "z": "a71d682542992e4e",
+        "name": "Temperatura Compartimento de cima",
+        "group": "c0re0000000000g0",
+        "order": 1,
+        "value": "payload",
+        "valueType": "msg",
+        "width": "3",
+        "height": "3",
+        "gtype": "gauge-34",
+        "gstyle": "rounded",
+        "title": "Temperatura atual",
+        "alwaysShowTitle": true,
+        "floatingTitlePosition": "top-left",
+        "units": "°C",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#2a8bf2",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "2",
+                "color": "#2e9e5b",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "8",
+                "color": "#e0a526",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "15",
+                "color": "#d64545",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": "0",
+        "max": "40",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 890,
+        "y": 220,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "9069b3c61dcfd037",
+        "type": "ui-chart",
+        "z": "a71d682542992e4e",
+        "group": "c0re0000000000g0",
+        "name": "Histórico Compartimento de cima",
+        "label": "Histórico (última hora)",
+        "order": 2,
+        "chartType": "line",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisLabel": "",
+        "xAxisProperty": "",
+        "xAxisPropertyType": "timestamp",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "°C",
+        "yAxisProperty": "payload",
+        "yAxisPropertyType": "msg",
+        "ymin": "",
+        "ymax": "",
+        "bins": "",
+        "action": "append",
+        "stackSeries": false,
+        "pointShape": "false",
+        "pointRadius": 4,
+        "showLegend": true,
+        "removeOlder": "1",
+        "removeOlderUnit": "3600",
+        "removeOlderPoints": "",
+        "colors": [
+            "#1e6fd0",
+            "#d9a62e",
+            "#2ca02c",
+            "#000000",
+            "#000000",
+            "#000000",
+            "#000000",
+            "#000000",
+            "#000000"
+        ],
+        "textColor": [
+            "#e6edf7"
+        ],
+        "textColorDefault": false,
+        "gridColor": [
+            "#2f3a4f"
+        ],
+        "gridColorDefault": false,
+        "width": "6",
+        "height": "3",
+        "className": "",
+        "interpolation": "linear",
+        "x": 880,
+        "y": 300,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "ce81df1b27ac49b9",
+        "type": "ui-text",
+        "z": "a71d682542992e4e",
+        "group": "c0re0000000000g0",
+        "order": 4,
+        "width": "2",
+        "height": "1",
+        "name": "Setpoint Compartimento de cima",
+        "label": "Setpoint",
+        "format": "{{msg.payload}} °C",
+        "layout": "row-left",
+        "style": true,
+        "font": "Arial,Arial,Helvetica,sans-serif",
+        "fontSize": "14",
+        "color": "#e5a50a",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 880,
+        "y": 260,
+        "wires": []
+    },
+    {
+        "id": "6d25f517ed0fb8a3",
+        "type": "function",
+        "z": "a71d682542992e4e",
+        "name": "Situação Compartimento de cima",
+        "func": "// Guarda a ultima temperatura e o ultimo setpoint deste compartimento\n// e indica a situacao usando a faixa de +-1 C em torno do setpoint.\nif (msg.topic === \"Temperatura\") context.set(\"t\", msg.payload);\nif (msg.topic === \"Setpoint\") context.set(\"sp\", msg.payload);\nconst t = context.get(\"t\"), sp = context.get(\"sp\");\nif (t === undefined || sp === undefined) return null;\nlet s;\nif (t > sp + 1) s = \"RESFRIANDO\";\nelse if (t < sp - 1) s = \"ABAIXO DO SETPOINT\";\nelse s = \"NO SETPOINT\";\nreturn { payload: s };",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 880,
+        "y": 140,
+        "wires": [
+            [
+                "1b40f7774cf8a82d"
+            ]
+        ]
+    },
+    {
+        "id": "a9287d33bcaa8a73",
+        "type": "trigger",
+        "z": "a71d682542992e4e",
+        "name": "Watchdog 10 s",
+        "op1": "",
+        "op2": "SEM DADOS",
+        "op1type": "nul",
+        "op2type": "str",
+        "duration": "10",
+        "extend": true,
+        "overrideDelay": false,
+        "units": "s",
+        "reset": "",
+        "bytopic": "all",
+        "topic": "topic",
+        "outputs": 1,
+        "x": 820,
+        "y": 180,
+        "wires": [
+            [
+                "1b40f7774cf8a82d"
+            ]
+        ]
+    },
+    {
+        "id": "1b40f7774cf8a82d",
+        "type": "ui-text",
+        "z": "a71d682542992e4e",
+        "group": "c0re0000000000g0",
+        "order": 5,
+        "width": "4",
+        "height": "1",
+        "name": "Status Compartimento de cima",
+        "label": "Situação",
+        "format": "{{msg.payload}}",
+        "layout": "row-left",
+        "style": true,
+        "font": "",
+        "fontSize": "14",
+        "color": "#26a269",
+        "wrapText": true,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 1190,
+        "y": 180,
+        "wires": []
+    },
+    {
+        "id": "7d138643492ed9ac",
+        "type": "ui-gauge",
+        "z": "a71d682542992e4e",
+        "name": "Temperatura Compartimento de baixo",
+        "group": "c0re0000000000g1",
+        "order": 1,
+        "value": "payload",
+        "valueType": "msg",
+        "width": "3",
+        "height": "3",
+        "gtype": "gauge-34",
+        "gstyle": "rounded",
+        "title": "Temperatura atual",
+        "alwaysShowTitle": true,
+        "floatingTitlePosition": "top-left",
+        "units": "°C",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#2a8bf2",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "2",
+                "color": "#2e9e5b",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "8",
+                "color": "#e0a526",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "15",
+                "color": "#d64545",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": "0",
+        "max": "40",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 890,
+        "y": 580,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "e3a17f5f4a50891e",
+        "type": "ui-chart",
+        "z": "a71d682542992e4e",
+        "group": "c0re0000000000g1",
+        "name": "Histórico Compartimento de baixo",
+        "label": "Histórico (última hora)",
+        "order": 2,
+        "chartType": "line",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisLabel": "",
+        "xAxisProperty": "",
+        "xAxisPropertyType": "timestamp",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "°C",
+        "yAxisProperty": "payload",
+        "yAxisPropertyType": "msg",
+        "ymin": "",
+        "ymax": "",
+        "bins": "",
+        "action": "append",
+        "stackSeries": false,
+        "pointShape": "false",
+        "pointRadius": 4,
+        "showLegend": true,
+        "removeOlder": "1",
+        "removeOlderUnit": "3600",
+        "removeOlderPoints": "",
+        "colors": [
+            "#1e6fd0",
+            "#d9a62e",
+            "#2ca02c",
+            "#000000",
+            "#000000",
+            "#000000",
+            "#000000",
+            "#000000",
+            "#000000"
+        ],
+        "textColor": [
+            "#e6edf7"
+        ],
+        "textColorDefault": false,
+        "gridColor": [
+            "#2f3a4f"
+        ],
+        "gridColorDefault": false,
+        "width": "6",
+        "height": "3",
+        "className": "",
+        "interpolation": "linear",
+        "x": 880,
+        "y": 660,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "1e06894323f36712",
+        "type": "ui-text",
+        "z": "a71d682542992e4e",
+        "group": "c0re0000000000g1",
+        "order": 4,
+        "width": "2",
+        "height": "1",
+        "name": "Setpoint Compartimento de baixo",
+        "label": "Setpoint",
+        "format": "{{msg.payload}} °C",
+        "layout": "row-left",
+        "style": true,
+        "font": "Arial,Arial,Helvetica,sans-serif",
+        "fontSize": "14",
+        "color": "#e5a50a",
+        "wrapText": true,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 880,
+        "y": 620,
+        "wires": []
+    },
+    {
+        "id": "e1d0414742121925",
+        "type": "function",
+        "z": "a71d682542992e4e",
+        "name": "Situação Compartimento de baixo",
+        "func": "// Guarda a ultima temperatura e o ultimo setpoint deste compartimento\n// e indica a situacao usando a faixa de +-1 C em torno do setpoint.\nif (msg.topic === \"Temperatura\") context.set(\"t\", msg.payload);\nif (msg.topic === \"Setpoint\") context.set(\"sp\", msg.payload);\nconst t = context.get(\"t\"), sp = context.get(\"sp\");\nif (t === undefined || sp === undefined) return null;\nlet s;\nif (t > sp + 1) s = \"RESFRIANDO\";\nelse if (t < sp - 1) s = \"ABAIXO DO SETPOINT\";\nelse s = \"NO SETPOINT\";\nreturn { payload: s };",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 880,
+        "y": 500,
+        "wires": [
+            [
+                "58afa6092f0127ec"
+            ]
+        ]
+    },
+    {
+        "id": "5263b43b0cae7849",
+        "type": "trigger",
+        "z": "a71d682542992e4e",
+        "name": "Watchdog 10 s",
+        "op1": "",
+        "op2": "SEM DADOS",
+        "op1type": "nul",
+        "op2type": "str",
+        "duration": "10",
+        "extend": true,
+        "overrideDelay": false,
+        "units": "s",
+        "reset": "",
+        "bytopic": "all",
+        "topic": "topic",
+        "outputs": 1,
+        "x": 820,
+        "y": 540,
+        "wires": [
+            [
+                "58afa6092f0127ec"
+            ]
+        ]
+    },
+    {
+        "id": "58afa6092f0127ec",
+        "type": "ui-text",
+        "z": "a71d682542992e4e",
+        "group": "c0re0000000000g1",
+        "order": 5,
+        "width": "4",
+        "height": "1",
+        "name": "Status Compartimento de baixo",
+        "label": "Situação",
+        "format": "{{msg.payload}}",
+        "layout": "row-left",
+        "style": true,
+        "font": "",
+        "fontSize": "14",
+        "color": "#26a269",
+        "wrapText": true,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 1190,
+        "y": 540,
+        "wires": []
+    },
+    {
+        "id": "aa398a547dd31798",
+        "type": "function",
+        "z": "a71d682542992e4e",
+        "name": "Registro da serial",
+        "func": "// Mantem as ultimas 20 linhas recebidas na serial, com horario (mais nova no topo).\n// Linhas sem TPat0/SP0/TPat1/SP1 ganham um aviso, para ajudar a achar erro de formato.\nconst MAX = 20;\nconst txt = String(msg.payload).replace(/[\\r\\n]+$/, \"\");\nif (txt.trim() === \"\") return null;\nconst hora = new Date().toLocaleTimeString(\"pt-BR\", { hour12: false, timeZone: \"America/Sao_Paulo\" });\nconst ok = /(TPat0|SP0|TPat1|SP1)\\s*[=:]/i.test(txt);\nlet log = context.get(\"log\") || [];\nlog.push(hora + (ok ? \"  \" : \"  ⚠ \") + txt);\nif (log.length > MAX) log = log.slice(-MAX);\ncontext.set(\"log\", log);\nreturn { payload: log.slice().reverse() };",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 250,
+        "y": 260,
+        "wires": [
+            [
+                "56e5634a223d2f18"
+            ]
+        ]
+    },
+    {
+        "id": "56e5634a223d2f18",
+        "type": "ui-template",
+        "z": "a71d682542992e4e",
+        "group": "b82d1d6145b4411b",
+        "page": "",
+        "ui": "",
+        "name": "Linhas recebidas",
+        "order": 1,
+        "width": "12",
+        "height": "8",
+        "head": "",
+        "format": "<template>\n  <div style=\"font-family: monospace; font-size: 12px; line-height: 1.5; max-height: 480px; overflow-y: auto; white-space: pre-wrap;\">\n    <div v-if=\"!msg || !msg.payload || !msg.payload.length\">Aguardando dados do CLP...</div>\n    <div v-for=\"(l, i) in (msg ? msg.payload : [])\" :key=\"i\">{{ l }}</div>\n  </div>\n</template>",
+        "storeOutMessages": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 470,
+        "y": 260,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "93d8f6bef1d59a2a",
+        "type": "ui-number-input",
+        "z": "a71d682542992e4e",
+        "group": "c0re0000000000g1",
+        "name": "entrada SP1",
+        "label": "entrada setpoint",
+        "order": 3,
+        "width": "4",
+        "height": "1",
+        "topic": "SP1",
+        "topicType": "str",
+        "min": "8",
+        "max": "40",
+        "step": 1,
+        "tooltip": "",
+        "delay": 300,
+        "passthru": true,
+        "sendOnDelay": false,
+        "sendOnBlur": true,
+        "sendOnEnter": true,
+        "className": "",
+        "clearable": false,
+        "icon": "",
+        "iconPosition": "left",
+        "iconInnerPosition": "inside",
+        "spinner": "stacked",
+        "x": 290,
+        "y": 780,
+        "wires": [
+            [
+                "d956bef815a1c7b1"
+            ]
+        ]
+    },
+    {
+        "id": "c6dba2c03b0032e5",
+        "type": "ui-number-input",
+        "z": "a71d682542992e4e",
+        "group": "c0re0000000000g0",
+        "name": "entrada SP0",
+        "label": "entrada setpoint",
+        "order": 3,
+        "width": "4",
+        "height": "1",
+        "topic": "SP0",
+        "topicType": "str",
+        "min": "8",
+        "max": "40",
+        "step": 1,
+        "tooltip": "",
+        "delay": 300,
+        "passthru": true,
+        "sendOnDelay": false,
+        "sendOnBlur": true,
+        "sendOnEnter": true,
+        "className": "",
+        "clearable": false,
+        "icon": "",
+        "iconPosition": "left",
+        "iconInnerPosition": "inside",
+        "spinner": "stacked",
+        "x": 290,
+        "y": 720,
+        "wires": [
+            [
+                "d956bef815a1c7b1"
+            ]
+        ]
+    },
+    {
+        "id": "d956bef815a1c7b1",
+        "type": "function",
+        "z": "a71d682542992e4e",
+        "name": "junta SP0,SP1",
+        "func": "// guarda o último valor de cada setpoint\nif (msg.topic === \"SP0\") context.set(\"sp0\", msg.payload);\nif (msg.topic === \"SP1\") context.set(\"sp1\", msg.payload);\n\n// valor padrão (8 = mínimo do campo) enquanto o outro ainda não foi mexido\nlet sp0 = context.get(\"sp0\") ?? 8;\nlet sp1 = context.get(\"sp1\") ?? 8;\n\n// monta a linha que o ESP32 espera: SP0,SP1\nmsg.payload = sp0 + \",\" + sp1;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 510,
+        "y": 750,
+        "wires": [
+            [
+                "2d9cb4bf649ae445"
+            ]
+        ]
+    },
+    {
+        "id": "2d9cb4bf649ae445",
+        "type": "rbe",
+        "z": "a71d682542992e4e",
+        "name": "só se mudar",
+        "func": "rbe",
+        "gap": "",
+        "start": "",
+        "inout": "out",
+        "septopics": false,
+        "property": "payload",
+        "topi": "topic",
+        "x": 690,
+        "y": 750,
+        "wires": [
+            [
+                "0814b5c3a3d09f4e",
+                "dc9c0a47a866ce48"
+            ]
+        ]
+    },
+    {
+        "id": "0814b5c3a3d09f4e",
+        "type": "serial out",
+        "z": "a71d682542992e4e",
+        "name": "RASPtoCLP (setpoints)",
+        "serial": "7d43f5a660768083",
+        "x": 150,
+        "y": 560,
+        "wires": []
+    },
+    {
+        "id": "dc9c0a47a866ce48",
+        "type": "debug",
+        "z": "a71d682542992e4e",
+        "name": "linha enviada",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 880,
+        "y": 800,
+        "wires": []
+    }
+]
