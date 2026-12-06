@@ -1,0 +1,40 @@
+[
+    {
+        "id": "87f9fa9330db56a1",
+        "type": "serial out",
+        "z": "40412f011485b385",
+        "name": "RASPtoCLP (setpoints)",
+        "serial": "7d43f5a660768083",
+        "x": 150,
+        "y": 420,
+        "wires": []
+    },
+    {
+        "id": "7d43f5a660768083",
+        "type": "serial-port",
+        "name": "CLP (USB)",
+        "serialport": "/dev/ttyUSB0",
+        "serialbaud": "115200",
+        "databits": 8,
+        "parity": "none",
+        "stopbits": 1,
+        "waitfor": "",
+        "dtr": "none",
+        "rts": "none",
+        "cts": "none",
+        "dsr": "none",
+        "newline": "\\n",
+        "bin": "false",
+        "out": "char",
+        "addchar": "",
+        "responsetimeout": 10000
+    },
+    {
+        "id": "5d9bfbb083451df7",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-node-serialport": "2.0.3"
+        }
+    }
+]
